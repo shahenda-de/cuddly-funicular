@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed & Shahi | March 20, 2026</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for romantic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS for elegant styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romantic: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            300: '#fca5a5',
+                            500: '#f43f5e',
+                            800: '#9f1239',
+                            900: '#4c0519',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle, #4c0519 0%, #1e0008 100%);
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Glassmorphism card effect */
+        .glass-card {
+            background: rgba(76, 5, 25, 0.45);
+            border: 1px solid rgba(253, 164, 186, 0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Smooth heart beating animation */
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 15px rgba(244, 63, 94, 0.9)); }
+        }
+        .pulse-heart {
+            animation: pulse-gentle 1.8s infinite ease-in-out;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background: #9f1239;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: transform 0.5s ease;
+        }
+        /* Top flap of the envelope */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 115px solid #be123c;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 3;
+        }
+        /* Letter inside the envelope */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 290px;
+            height: 170px;
+            background: #fff1f2;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.5s ease, z-index 0s 0.2s;
+            z-index: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        /* Opening classes triggered by JavaScript */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.open .letter {
+            transform: translateY(-140px);
+            z-index: 4;
+            height: auto;
+            min-height: 270px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Falling canvas hearts container */
+        #canvas-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-8 px-4 text-white relative">
+
+    <!-- Interactive Falling Hearts Canvas -->
+    <canvas id="canvas-hearts"></canvas>
+
+    <header class="text-center z-10 w-full max-w-lg mt-4 flex flex-col items-center gap-2">
+        <div class="inline-flex items-center gap-4 bg-romantic-900/50 px-8 py-3 rounded-full border border-romantic-300/20 backdrop-blur-md">
+            <span class="font-playfair text-2xl font-bold tracking-wider text-romantic-100">Mohamed</span>
+            <span class="text-romantic-500 text-3xl pulse-heart">❤️</span>
+            <span class="font-playfair text-2xl font-bold tracking-wider text-romantic-100">Shahi</span>
+        </div>
+        <!-- Customized beautiful cursive message -->
+        <p class="font-cursive text-4xl text-rose-300 tracking-wider mt-1 drop-shadow-md">
+            Mohamed & Shahi Forever
+        </p>
+        <p class="font-cursive text-2xl text-romantic-300 mt-1 drop-shadow-sm">I Love You ❤️</p>
+    </header>
+
+    <main class="w-full max-w-xl z-10 flex flex-col items-center gap-8 my-auto">
+        
+        <!-- Premium Countdown/Countup Timer Card -->
+        <div class="glass-card w-full rounded-3xl p-6 md:p-8 text-center relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-24 h-24 bg-romantic-500/10 rounded-full blur-2xl"></div>
+            <div class="absolute -left-8 -bottom-8 w-24 h-24 bg-rose-500/10 rounded-full blur-2xl"></div>
+            
+            <h3 class="font-playfair italic text-lg text-romantic-100 mb-2">Since the beautiful beginning of our story</h3>
+            <div class="font-playfair text-3xl font-bold text-romantic-300 mb-6 tracking-wider">March 20, 2026</div>
+
+            <!-- Beautiful high-contrast English counter -->
+            <div class="grid grid-cols-4 gap-3 md:gap-4 mt-4">
+                <div class="bg-romantic-900/60 p-3 rounded-2xl border border-romantic-500/10">
+                    <span id="days" class="block font-playfair text-3xl md:text-4xl text-rose-300 font-bold tracking-tight">00</span>
+                    <span class="text-[10px] uppercase font-semibold text-romantic-300 tracking-wider">Days</span>
+                </div>
+                <div class="bg-romantic-900/60 p-3 rounded-2xl border border-romantic-500/10">
+                    <span id="hours" class="block font-playfair text-3xl md:text-4xl text-rose-300 font-bold tracking-tight">00</span>
+                    <span class="text-[10px] uppercase font-semibold text-romantic-300 tracking-wider">Hours</span>
+                </div>
+                <div class="bg-romantic-900/60 p-3 rounded-2xl border border-romantic-500/10">
+                    <span id="minutes" class="block font-playfair text-3xl md:text-4xl text-rose-300 font-bold tracking-tight">00</span>
+                    <span class="text-[10px] uppercase font-semibold text-romantic-300 tracking-wider">Mins</span>
+                </div>
+                <div class="bg-romantic-900/60 p-3 rounded-2xl border border-romantic-500/10">
+                    <span id="seconds" class="block font-playfair text-3xl md:text-4xl text-romantic-500 font-bold tracking-tight">00</span>
+                    <span class="text-[10px] uppercase font-semibold text-romantic-300 tracking-wider">Secs</span>
+                </div>
+            </div>
+            
+            <p class="text-xs text-rose-200/50 italic mt-6">With every single passing heartbeat, my love for you grows deeper than a lifetime.</p>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <span class="text-xs text-romantic-300/80 mb-4 animate-bounce uppercase tracking-widest">
+                <i class="fa-solid fa-envelope-open-text mr-1"></i> Tap the envelope to reveal the surprise
+            </span>
+            
+            <div class="envelope-wrapper" id="loveEnvelope" onclick="toggleEnvelope()">
+                <div class="envelope flex items-center justify-center">
+                    <div class="z-10 text-white text-3xl pulse-heart">💝</div>
+                </div>
+                <!-- Elegant message about their first day together -->
+                <div class="letter text-romantic-900 flex flex-col justify-between">
+                    <div class="text-left">
+                        <h4 class="font-playfair font-bold text-lg text-romantic-800 border-b border-rose-200 pb-1">To My Forever Love,</h4>
+                        <p class="font-playfair italic text-xs text-gray-700 leading-relaxed mt-3">
+                            On <span class="font-bold text-romantic-500">March 20, 2026</span>, my universe shifted and my heart finally found its forever home. 
+                            From that very first magical day we met, I knew you were the beautiful beginning of my happiest lifetime. 
+                            Thank you for being my absolute love, my safest peace, and my most beautiful destiny.
+                        </p>
+                    </div>
+                    <div class="text-right mt-4 border-t border-rose-200 pt-2 flex justify-between items-center">
+                        <span class="font-cursive text-2xl text-romantic-500">Forever yours,</span>
+                        <span class="font-playfair font-bold text-sm text-romantic-800">Shahi ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center z-10 w-full max-w-lg mb-4 flex flex-col items-center gap-4">
+        <!-- Magic explosion button (soundless) -->
+        <button onclick="triggerMagicExplosion()" class="bg-gradient-to-r from-rose-600 to-romantic-500 hover:from-rose-500 hover:to-pink-500 text-white font-semibold text-xs tracking-wider uppercase py-3 px-8 rounded-full shadow-lg shadow-romantic-900/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+            Release the magical hearts ✨
+        </button>
+        
+        <!-- Beautiful pulsing love declaration at the very end of the web page -->
+        <p class="font-cursive text-4xl text-rose-300 tracking-wider mt-2 drop-shadow-md animate-pulse">
+            Love You ❤️
+        </p>
+        
+        <span class="text-[9px] uppercase tracking-widest text-romantic-300/40">Crafted with endless love to remain an everlasting memory</span>
+    </footer>
+
+    <script>
+        // Setup the count-up counter since March 20, 2026
+        const anniversaryDate = new Date("2026-03-20T00:00:00").getTime();
+
+        function updateLoveCounter() {
+            const now = new Date().getTime();
+            let difference = now - anniversaryDate;
+
+            // Handle potential timezone variations or forward testing gracefully
+            if (difference < 0) {
+                difference = Math.abs(difference);
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Run timer and tick every second
+        setInterval(updateLoveCounter, 1000);
+        updateLoveCounter();
+
+        // Control envelope opening/closing actions
+        function toggleEnvelope() {
+            const env = document.getElementById("loveEnvelope");
+            env.classList.toggle("open");
+            // Instantly spawn an burst of hearts upon opening
+            for (let i = 0; i < 25; i++) {
+                spawnExplosionHeart();
+            }
+        }
+
+        // HTML5 Canvas Fall Engine
+        const canvas = document.getElementById('canvas-hearts');
+        const ctx = canvas.getContext('2d');
+
+        let hearts = [];
+        const colors = [
+            'rgba(244, 63, 94, 0.75)',  /* rose-500 */
+            'rgba(251, 113, 133, 0.65)', /* rose-400 */
+            'rgba(253, 164, 186, 0.55)', /* rose-300 */
+            'rgba(254, 205, 211, 0.45)', /* rose-200 */
+            'rgba(217, 70, 239, 0.55)',  /* fuchsia-500 */
+            'rgba(253, 224, 71, 0.45)'   /* shimmering gold */
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class HeartParticle {
+            constructor(isExplosion = false, x = null, y = null) {
+                this.x = x !== null ? x : Math.random() * canvas.width;
+                this.y = y !== null ? y : (isExplosion ? y : -20);
+                this.size = Math.random() * 12 + 6;
+                this.speedY = isExplosion ? (Math.random() * 4 - 2) : (Math.random() * 1.5 + 1);
+                this.speedX = isExplosion ? (Math.random() * 4 - 2) : (Math.random() * 0.6 - 0.3);
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.5;
+                this.fadeSpeed = isExplosion ? 0.015 : 0;
+                this.wiggle = Math.random() * 0.02;
+                this.wiggleSpeed = Math.random() * 0.05;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = Math.random() * 0.02 - 0.01;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                
+                // Draw perfect math-defined vector heart shape
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-this.size / 2, -this.size / 1.5, -this.size, -this.size / 3, -this.size, 0);
+                ctx.bezierCurveTo(-this.size, this.size / 3, -this.size / 2, this.size / 1.5, 0, this.size);
+                ctx.bezierCurveTo(this.size / 2, this.size / 1.5, this.size, this.size / 3, this.size, 0);
+                ctx.bezierCurveTo(this.size, -this.size / 3, this.size / 2, -this.size / 1.5, 0, 0);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.restore();
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(Date.now() * this.wiggleSpeed) * this.wiggle;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.fadeSpeed > 0) {
+                    this.opacity -= this.fadeSpeed;
+                }
+
+                // Recycle passive falling particles when they exit view
+                if (this.y > canvas.height + 20 && this.fadeSpeed === 0) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        // Spawn passive background particles
+        const initialHeartsCount = 45;
+        for (let i = 0; i < initialHeartsCount; i++) {
+            hearts.push(new HeartParticle(false, null, Math.random() * canvas.height));
+        }
+
+        // Burst-creation helper
+        function spawnExplosionHeart(x = null, y = null) {
+            const posX = x !== null ? x : Math.random() * (canvas.width * 0.6) + (canvas.width * 0.2);
+            const posY = y !== null ? y : Math.random() * (canvas.height * 0.6) + (canvas.height * 0.2);
+            hearts.push(new HeartParticle(true, posX, posY));
+        }
+
+        // Main animation render loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                hearts[i].update();
+                hearts[i].draw();
+                
+                if (hearts[i].opacity <= 0) {
+                    hearts.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Tap-to-spawn interactive action (no-sound)
+        window.addEventListener('click', (e) => {
+            if(e.target.tagName !== 'BUTTON' && !e.target.closest('#loveEnvelope')) {
+                for (let i = 0; i < 8; i++) {
+                    hearts.push(new HeartParticle(true, e.clientX, e.clientY));
+                }
+            }
+        });
+
+        // Burst trigger from button
+        function triggerMagicExplosion() {
+            for(let k=0; k<40; k++) {
+                setTimeout(() => {
+                    spawnExplosionHeart();
+                }, k * 45);
+            }
+        }
+    </script>
+</body>
+</html>
